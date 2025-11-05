@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDFCIB Practice Test - Nigeria Current Affairs & General Knowledge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div class="start-screen active" id="startScreen">
+            <h1>🇳🇬 CDFCIB Practice Test – Nigeria Current Affairs & General Knowledge</h1>
+            
+            <div class="instructions">
+                <h2>📋 Test Instructions</h2>
+                <ul>
+                    <li>This test contains 20 multiple-choice questions</li>
+                    <li>Each question has four options (A, B, C, D)</li>
+                    <li>Select one answer per question</li>
+                    <li>You can navigate back to previous questions</li>
+                    <li>Click "Submit Test" on the last question to see your results</li>
+                    <li>Good luck! 🍀</li>
+                </ul>
+            </div>
+            
+            <button class="btn" onclick="startTest()" aria-label="Start the practice test">Start Test</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="quiz-screen" id="quizScreen">
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            
+            <div class="question-counter" id="questionCounter" aria-live="polite"></div>
+            
+            <div class="question-card">
+                <div class="question-text" id="questionText" role="heading" aria-level="2"></div>
+                
+                <div class="options-container" id="optionsContainer" role="radiogroup"></div>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" aria-label="Go to previous question">← Previous</button>
+                <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled aria-label="Go to next question">Next →</button>
+                <button class="btn" id="submitBtn" onclick="submitTest()" style="display: none;" aria-label="Submit the test">Submit Test</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-screen" id="resultScreen">
+            <div class="score-display">
+                <h2 id="scoreText" role="status" aria-live="polite"></h2>
+                <p id="scorePercentage"></p>
+            </div>
+            
+            <div class="review-section">
+                <h3>📝 Review Your Answers</h3>
+                <div id="reviewContainer"></div>
+            </div>
+            
+            <button class="btn" onclick="restartTest()" aria-label="Restart the test">Take Test Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

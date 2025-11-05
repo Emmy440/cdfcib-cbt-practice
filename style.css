@@ -1,0 +1,336 @@
+/* ===== RESET & BASE STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #E8F5E9 0%, #E3F2FD 100%);
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1 {
+    color: #1B5E20;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+/* ===== INSTRUCTIONS SECTION ===== */
+.instructions {
+    background: #FFF9C4;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    border-left: 4px solid #F57C00;
+}
+
+.instructions h2 {
+    color: #E65100;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.instructions ul {
+    margin-left: 20px;
+    color: #5D4037;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    background: #BDBDBD;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.btn:focus {
+    outline: 3px solid #81C784;
+    outline-offset: 2px;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #64B5F6 0%, #1976D2 100%);
+}
+
+.btn-secondary:hover {
+    box-shadow: 0 6px 20px rgba(25, 118, 210, 0.4);
+}
+
+.btn-secondary:focus {
+    outline: 3px solid #90CAF9;
+}
+
+/* ===== SCREEN STATES ===== */
+.start-screen {
+    text-align: center;
+}
+
+.quiz-screen, .result-screen {
+    display: none;
+}
+
+.quiz-screen.active, .result-screen.active {
+    display: block;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar {
+    background: #E0E0E0;
+    height: 8px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #4CAF50 0%, #2E7D32 100%);
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+/* ===== QUESTION COUNTER ===== */
+.question-counter {
+    text-align: center;
+    color: #616161;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+/* ===== QUESTION CARD ===== */
+.question-card {
+    background: #F5F5F5;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.question-text {
+    font-size: 1.2rem;
+    color: #212121;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+/* ===== OPTIONS ===== */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.option-wrapper {
+    position: relative;
+}
+
+.option-wrapper input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.option-label {
+    display: block;
+    background: white;
+    padding: 18px 20px;
+    border: 2px solid #E0E0E0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    color: #424242;
+}
+
+.option-label:hover {
+    border-color: #4CAF50;
+    background: #F1F8E9;
+    transform: translateX(5px);
+}
+
+.option-wrapper input[type="radio"]:checked + .option-label {
+    background: #C8E6C9;
+    border-color: #4CAF50;
+    font-weight: 600;
+    color: #1B5E20;
+}
+
+.option-wrapper input[type="radio"]:focus + .option-label {
+    outline: 3px solid #81C784;
+    outline-offset: 2px;
+}
+
+/* ===== NAVIGATION ===== */
+.navigation {
+    display: flex;
+    gap: 15px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+/* ===== RESULTS PAGE ===== */
+.score-display {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(135deg, #81C784 0%, #4CAF50 100%);
+    color: white;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+}
+
+.score-display h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.score-display p {
+    font-size: 1.3rem;
+}
+
+/* ===== REVIEW SECTION ===== */
+.review-section {
+    margin-top: 30px;
+}
+
+.review-section h3 {
+    color: #1B5E20;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.review-item {
+    background: #F5F5F5;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border-left: 5px solid #9E9E9E;
+}
+
+.review-item.correct {
+    border-left-color: #4CAF50;
+    background: #F1F8E9;
+}
+
+.review-item.incorrect {
+    border-left-color: #F44336;
+    background: #FFEBEE;
+}
+
+.review-question {
+    font-weight: 600;
+    color: #212121;
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+}
+
+.review-answer {
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.review-answer.user {
+    background: #E3F2FD;
+    color: #0D47A1;
+}
+
+.review-answer.correct-ans {
+    background: #C8E6C9;
+    color: #1B5E20;
+    font-weight: 600;
+}
+
+.review-answer.incorrect-ans {
+    background: #FFCDD2;
+    color: #B71C1C;
+}
+
+.icon {
+    margin-right: 8px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    .question-text {
+        font-size: 1rem;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    .score-display h2 {
+        font-size: 2rem;
+    }
+}
